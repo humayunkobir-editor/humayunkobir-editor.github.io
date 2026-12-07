@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Humayun Kabir | Professional Video Editor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Barlow Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #080b12;
+            color: #f3f4f6;
+            font-family: 'Barlow', sans-serif; /* Barlow Font Applied Here */
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(14px); }
+        }
+        .float-card-1 {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        .float-card-2 {
+            animation: floatReverse 4.5s ease-in-out infinite;
+        }
+
+        /* Glowing Background Blobs */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1) translate(0px, 0px); opacity: 0.25; }
+            50% { transform: scale(1.15) translate(20px, -20px); opacity: 0.4; }
+        }
+        .bg-blob {
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        /* Typing Cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #818cf8;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Navbar Link Hover Underline */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Clean & Smooth Card Hover Effect */
+        .hover-glow-card {
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .hover-glow-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(129, 140, 248, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Button Hover Effect */
+        .btn-hover-shine {
+            transition: all 0.3s ease;
+        }
+        .btn-hover-shine:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Aspect Ratios */
+        .aspect-video-custom {
+            aspect-ratio: 16 / 9;
+        }
+        .aspect-reel-custom {
+            aspect-ratio: 9 / 16;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Animated Background Blobs -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="bg-blob absolute top-10 left-10 w-96 h-96 bg-indigo-600 rounded-full blur-[130px]"></div>
+        <div class="bg-blob absolute bottom-10 right-10 w-96 h-96 bg-purple-600 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-[#080b12]/90 backdrop-blur-lg border-b border-gray-800/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-3.5 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 text-lg md:text-xl font-extrabold tracking-wider group">
+                <img src="Profile.JPEG" onerror="this.onerror=null; this.src='Profile_2.JPEG';" alt="Humayun Kabir" class="w-10 h-10 rounded-full object-cover object-top border-2 border-indigo-500 shadow-md">
+                <span>HUMAYUN<span class="text-indigo-500">.</span></span>
+            </a>
+            <div class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
+                <a href="#home" class="nav-link hover:text-indigo-400 transition">Home</a>
+                <a href="#about" class="nav-link hover:text-indigo-400 transition">About</a>
+                <a href="#profiles" class="nav-link hover:text-indigo-400 transition">Fiverr & Upwork</a>
+                <a href="#portfolio" class="nav-link hover:text-indigo-400 transition">Portfolio</a>
+                <a href="#reviews" class="nav-link hover:text-indigo-400 transition">Reviews</a>
+                <a href="#contact" class="nav-link hover:text-indigo-400 transition">Contact</a>
+            </div>
+            <div class="flex items-center gap-2 md:gap-3">
+                <a href="https://www.fiverr.com/editor_humayun" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine bg-[#1dbf73] hover:bg-[#18a663] text-white px-3.5 py-2 rounded-full text-xs md:text-sm font-bold shadow-lg shadow-[#1dbf73]/25 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt"></i> Fiverr
+                </a>
+                <a href="https://www.upwork.com/freelancers/~014dcf588d445901cd?mp_source=share" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine bg-[#14a800] hover:bg-[#118c00] text-white px-3.5 py-2 rounded-full text-xs md:text-sm font-bold shadow-lg shadow-[#14a800]/25 flex items-center gap-1.5">
+                    <i class="fa-solid fa-briefcase"></i> Upwork
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center min-h-screen">
+        
+        <!-- Left Content -->
+        <div data-aos="fade-right" data-aos-duration="1000">
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 inline-block">
+                WELCOME TO MY UNIVERSE
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
+                Hi, I'm <br>
+                <span class="gradient-text">Humayun Kabir</span>
+            </h1>
+            
+            <!-- Auto Typing Subtitle -->
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-200 mt-3 h-8 flex items-center">
+                <span id="typewriter" class="text-indigo-400"></span>
+                <span class="typing-cursor h-6 ml-1"></span>
+            </h2>
+
+            <p class="text-gray-400 mt-5 leading-relaxed text-base md:text-lg">
+                Bringing ideas to life through high-retention YouTube video editing, viral Reels & Shorts, Real Estate promos, and dynamic motion graphics. Verified Seller on Fiverr & Upwork.
+            </p>
+           
+            <div class="mt-8 flex flex-wrap gap-3.5">
+                <a href="#portfolio" class="btn-hover-shine bg-indigo-600 hover:bg-indigo-500 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+                    <i class="fa-solid fa-play"></i> Explore Portfolio
+                </a>
+                <a href="#contact" class="btn-hover-shine bg-gray-800/90 hover:bg-gray-700 text-white px-7 py-3.5 rounded-full font-semibold border border-gray-700 flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-indigo-400"></i> Contact Me
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Profile Image & Floating Cards -->
+        <div class="relative flex justify-center items-center" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="w-72 h-72 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-indigo-600/40 to-purple-500/40 blur-2xl absolute"></div>
+
+            <div class="relative w-72 h-80 md:w-80 md:h-96 rounded-3xl bg-gradient-to-b from-gray-800 to-gray-900 border-2 border-indigo-500/50 shadow-2xl overflow-hidden group">
+                <img src="Profile.JPEG" onerror="this.onerror=null; this.src='Profile_2.JPEG';" alt="Humayun Kabir" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#080b12] via-transparent to-transparent opacity-80"></div>
+                <div class="absolute bottom-4 left-0 right-0 text-center px-4">
+                    <h3 class="text-xl font-extrabold text-white">Humayun Kabir</h3>
+                    <p class="text-xs text-indigo-300 font-medium">Professional Video Editor</p>
+                </div>
+            </div>
+
+            <div class="float-card-1 absolute -top-4 -left-2 md:left-2 bg-gray-900/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-gray-700 shadow-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">3+ Years</h4>
+                    <p class="text-xs text-gray-400">Experience</p>
+                </div>
+            </div>
+
+            <div class="float-card-2 absolute -bottom-4 -right-2 md:right-2 bg-gray-900/95 backdrop-blur-md px-4 py-3 rounded-2xl border border-gray-700 shadow-xl flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm">100+</h4>
+                    <p class="text-xs text-gray-400">Happy Clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Profile Showcase Cards -->
+    <section id="profiles" class="py-16 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h3 class="text-indigo-400 text-xs font-bold tracking-widest uppercase">VERIFIED FREELANCER</h3>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-1">My Marketplace Profiles</h2>
+            <div class="w-14 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div data-aos="fade-right" class="hover-glow-card bg-gradient-to-br from-gray-900 to-[#0d1f18] p-7 rounded-3xl border border-[#1dbf73]/40 shadow-xl relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-5">
+                    <img src="Profile.JPEG" onerror="this.onerror=null; this.src='Profile_2.JPEG';" alt="Humayun Kabir Fiverr" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-[#1dbf73]">
+                    <div>
+                        <span class="bg-[#1dbf73]/20 text-[#1dbf73] text-xs font-bold px-3 py-1 rounded-full">FIVERR SELLER</span>
+                        <h3 class="text-xl font-extrabold mt-1">Humayun Kabir</h3>
+                        <p class="text-xs text-gray-400">Professional Video Editing & Motion Graphics</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                    Check out my Fiverr gigs for YouTube video editing, viral Reels/Shorts, color grading, and custom motion graphics packages with fast delivery.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-gray-800">
+                    <div class="text-yellow-400 text-sm font-bold">
+                        ★★★★★ <span class="text-gray-400 text-xs font-normal">(5.0 Rating)</span>
+                    </div>
+                    <a href="https://www.fiverr.com/editor_humayun" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine bg-[#1dbf73] hover:bg-[#18a663] text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg shadow-[#1dbf73]/25">
+                        Open Fiverr Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div data-aos="fade-left" class="hover-glow-card bg-gradient-to-br from-gray-900 to-[#0f2210] p-7 rounded-3xl border border-[#14a800]/40 shadow-xl relative overflow-hidden">
+                <div class="flex items-center gap-4 mb-5">
+                    <img src="Profile.JPEG" onerror="this.onerror=null; this.src='Profile_2.JPEG';" alt="Humayun Kabir Upwork" class="w-16 h-16 rounded-2xl object-cover object-top border-2 border-[#14a800]">
+                    <div>
+                        <span class="bg-[#14a800]/20 text-[#14a800] text-xs font-bold px-3 py-1 rounded-full">UPWORK FREELANCER</span>
+                        <h3 class="text-xl font-extrabold mt-1">Humayun Kabir</h3>
+                        <p class="text-xs text-gray-400">Video Editor | Premiere Pro & After Effects</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                    Available for hourly and fixed-price contracts on Upwork. Long-term YouTube channel management, promotional videos, and agency partnerships.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-gray-800">
+                    <div class="text-emerald-400 text-sm font-bold">
+                        <i class="fa-solid fa-circle-check"></i> <span class="text-gray-300 text-xs font-normal">Verified Talent</span>
+                    </div>
+                    <a href="https://www.upwork.com/freelancers/~014dcf588d445901cd?mp_source=share" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine bg-[#14a800] hover:bg-[#118c00] text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-lg shadow-[#14a800]/25">
+                        Open Upwork Profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-[#0d121f]/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h3 class="text-indigo-400 text-xs font-bold tracking-widest uppercase">DISCOVER</h3>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-1">About Me</h2>
+                <div class="w-14 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-4">
+                        Professional <span class="gradient-text">Video Editor & Visualizer</span>
+                    </h3>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        Ami Humayun Kabir, Fiverr ebong Upwork-er ekjon professional Video Editor. Storytelling, smooth transitions, dynamic captions, ebong sound design-er madhyome ami raw footage-ke viral o high-converting video-te rupantor kori.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-gray-900/80 p-4 rounded-2xl border border-gray-800">
+                            <div class="w-11 h-11 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-gray-400">Location</h4>
+                                <p class="font-semibold text-sm">Dhaka, Bangladesh</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-gray-900/80 p-4 rounded-2xl border border-gray-800">
+                            <div class="w-11 h-11 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs text-gray-400">Email</h4>
+                                <p class="font-semibold text-sm">editor.humayunkobir@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5">
+                    <div data-aos="zoom-in" data-aos-delay="100" class="hover-glow-card bg-gray-900/90 p-6 rounded-2xl border border-gray-800">
+                        <i class="fa-brands fa-youtube text-3xl text-red-500 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-1">YouTube Edit</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">High-retention vlogs, documentaries, and talking-head edits.</p>
+                    </div>
+
+                    <div data-aos="zoom-in" data-aos-delay="200" class="hover-glow-card bg-gray-900/90 p-6 rounded-2xl border border-gray-800">
+                        <i class="fa-solid fa-bolt text-3xl text-yellow-400 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-1">Reels & Shorts</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Engaging captions, fast cuts, and trendy sound effects.</p>
+                    </div>
+
+                    <div data-aos="zoom-in" data-aos-delay="300" class="hover-glow-card bg-gray-900/90 p-6 rounded-2xl border border-gray-800">
+                        <i class="fa-solid fa-building text-3xl text-indigo-400 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-1">Real Estate</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Cinematic property walkthroughs and high-end promotional reels.</p>
+                    </div>
+
+                    <div data-aos="zoom-in" data-aos-delay="400" class="hover-glow-card bg-gray-900/90 p-6 rounded-2xl border border-gray-800">
+                        <i class="fa-solid fa-sliders text-3xl text-emerald-400 mb-4"></i>
+                        <h4 class="font-bold text-lg mb-1">Color & Audio</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">Cinematic color grading and crystal-clear audio mastering.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO MAIN SECTION WITH 3 CATEGORY CARDS -->
+    <section id="portfolio" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h3 class="text-indigo-400 text-xs font-bold tracking-widest uppercase">SHOWCASE</h3>
+            <h2 class="text-3xl md:text-5xl font-extrabold mt-1">My Portfolio</h2>
+            <div class="w-16 h-1.5 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+            <p class="text-gray-400 text-sm mt-3">Select a category below to view my work</p>
+        </div>
+
+        <!-- 3 Main Category Cards -->
+        <div id="portfolioCategories" class="grid md:grid-cols-3 gap-8">
+            <!-- Category Card 1: YouTube Videos -->
+            <div data-aos="fade-up" data-aos-delay="100" class="hover-glow-card bg-gray-900/90 rounded-3xl overflow-hidden border border-gray-800 group" onclick="showCategory('youtube')">
+                <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://img.youtube.com/vi/tlQaJ_Xaj9s/hqdefault.jpg" alt="YouTube Videos" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-indigo-600/25 group-hover:bg-indigo-600/40 transition flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">PORTFOLIO CATEGORY #1</span>
+                    <h3 class="font-extrabold text-2xl mt-1 text-white">YouTube Videos</h3>
+                    <p class="text-gray-400 text-xs mt-2 leading-relaxed">High-retention storytelling, professional pacing, and dynamic visual editing.</p>
+                </div>
+            </div>
+
+            <!-- Category Card 2: Reels & Shorts -->
+            <div data-aos="fade-up" data-aos-delay="200" class="hover-glow-card bg-gray-900/90 rounded-3xl overflow-hidden border border-gray-800 group" onclick="showCategory('shorts')">
+                <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://img.youtube.com/vi/Byiw5EeXG2o/hqdefault.jpg" alt="Reels & Shorts" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-purple-600/25 group-hover:bg-purple-600/40 transition flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-purple-600 text-white flex items-center justify-center text-2xl shadow-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <span class="text-xs text-purple-400 font-bold uppercase tracking-wider">PORTFOLIO CATEGORY #2</span>
+                    <h3 class="font-extrabold text-2xl mt-1 text-white">Reels & Shorts</h3>
+                    <p class="text-gray-400 text-xs mt-2 leading-relaxed">Viral short-form edits with dynamic captions, sound design, and hooks.</p>
+                </div>
+            </div>
+
+            <!-- Category Card 3: Real Estate -->
+            <div data-aos="fade-up" data-aos-delay="300" class="hover-glow-card bg-gray-900/90 rounded-3xl overflow-hidden border border-gray-800 group" onclick="showCategory('realestate')">
+                <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://img.youtube.com/vi/oUDO9DAbtJ8/hqdefault.jpg" alt="Real Estate" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                    <div class="absolute inset-0 bg-emerald-600/25 group-hover:bg-emerald-600/40 transition flex items-center justify-center">
+                        <div class="w-16 h-16 rounded-full bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-xl group-hover:scale-110 transition">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">PORTFOLIO CATEGORY #3</span>
+                    <h3 class="font-extrabold text-2xl mt-1 text-white">Real Estate Videos</h3>
+                    <p class="text-gray-400 text-xs mt-2 leading-relaxed">Cinematic property walkthroughs, luxury tours, and promotional promos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+        <!-- SUB-VIEW 1: YOUTUBE VIDEOS (Contains the 5 YouTube Videos) -->
+        <!-- --------------------------------------------------------- -->
+        <div id="viewYoutube" class="hidden mt-12">
+            <div class="flex items-center justify-between mb-10 pb-4 border-b border-gray-800">
+                <div>
+                    <span class="text-indigo-400 text-xs font-bold uppercase tracking-widest">CATEGORY #1</span>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-white mt-1">YouTube Videos</h3>
+                </div>
+                <button onclick="backToCategories()" class="btn-hover-shine bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-700 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Categories
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Video 1 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('tlQaJ_Xaj9s', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/tlQaJ_Xaj9s/hqdefault.jpg" alt="YouTube Video 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">YouTube Video 01</span>
+                        <h3 class="font-bold text-lg mt-1">High-Retention Edit</h3>
+                        <p class="text-gray-400 text-xs mt-2">Professional pacing, dynamic cuts, and engaging visual storytelling.</p>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('_HNKXAbA0kM', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/_HNKXAbA0kM/hqdefault.jpg" alt="YouTube Video 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">YouTube Video 02</span>
+                        <h3 class="font-bold text-lg mt-1">Engaging Content Production</h3>
+                        <p class="text-gray-400 text-xs mt-2">Custom transitions, color grading, and immersive sound design.</p>
+                    </div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('dSbUz7RU5dg', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/dSbUz7RU5dg/hqdefault.jpg" alt="YouTube Video 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">YouTube Video 03</span>
+                        <h3 class="font-bold text-lg mt-1">Professional Storytelling</h3>
+                        <p class="text-gray-400 text-xs mt-2">Smooth animations, motion graphics, and clean audio mastering.</p>
+                    </div>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('cWYnAhSzAug', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/cWYnAhSzAug/hqdefault.jpg" alt="YouTube Video 4" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">YouTube Video 04</span>
+                        <h3 class="font-bold text-lg mt-1">Dynamic Visual Edit</h3>
+                        <p class="text-gray-400 text-xs mt-2">Optimized for audience retention and high viewer engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Video 5 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('UYB41GxNwg4', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/UYB41GxNwg4/hqdefault.jpg" alt="YouTube Video 5" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">YouTube Video 05</span>
+                        <h3 class="font-bold text-lg mt-1">Creative Video Project</h3>
+                        <p class="text-gray-400 text-xs mt-2">Advanced color correction, sound effects, and clean visual flow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+        <!-- SUB-VIEW 2: REELS & SHORTS (Contains the 5 Shorts)        -->
+        <!-- --------------------------------------------------------- -->
+        <div id="viewShorts" class="hidden mt-12">
+            <div class="flex items-center justify-between mb-10 pb-4 border-b border-gray-800">
+                <div>
+                    <span class="text-purple-400 text-xs font-bold uppercase tracking-widest">CATEGORY #2</span>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Reels & Shorts</h3>
+                </div>
+                <button onclick="backToCategories()" class="btn-hover-shine bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-700 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Categories
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-5">
+                <!-- Short 1 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('Byiw5EeXG2o', true)">
+                    <div class="aspect-reel-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/Byiw5EeXG2o/hqdefault.jpg" alt="Viral Short 01" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-purple-600/20 group-hover:bg-purple-600/35 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-sm text-white">Viral Short 01</h3>
+                        <p class="text-gray-400 text-[11px] mt-1">Dynamic Captions</p>
+                    </div>
+                </div>
+
+                <!-- Short 2 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('Wfx8k9Czblw', true)">
+                    <div class="aspect-reel-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/Wfx8k9Czblw/hqdefault.jpg" alt="Viral Short 02" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-purple-600/20 group-hover:bg-purple-600/35 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-sm text-white">Viral Short 02</h3>
+                        <p class="text-gray-400 text-[11px] mt-1">Fast Pacing Cuts</p>
+                    </div>
+                </div>
+
+                <!-- Short 3 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('SnE-gL39j8U', true)">
+                    <div class="aspect-reel-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/SnE-gL39j8U/hqdefault.jpg" alt="Viral Short 03" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-purple-600/20 group-hover:bg-purple-600/35 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-sm text-white">Viral Short 03</h3>
+                        <p class="text-gray-400 text-[11px] mt-1">Sound Design</p>
+                    </div>
+                </div>
+
+                <!-- Short 4 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('tVbAZ5Ydbgg', true)">
+                    <div class="aspect-reel-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/tVbAZ5Ydbgg/hqdefault.jpg" alt="Viral Short 04" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-purple-600/20 group-hover:bg-purple-600/35 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-sm text-white">Viral Short 04</h3>
+                        <p class="text-gray-400 text-[11px] mt-1">Trendy Effects</p>
+                    </div>
+                </div>
+
+                <!-- Short 5 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('gsGXSR31W0s', true)">
+                    <div class="aspect-reel-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/gsGXSR31W0s/hqdefault.jpg" alt="Viral Short 05" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-purple-600/20 group-hover:bg-purple-600/35 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-sm text-white">Viral Short 05</h3>
+                        <p class="text-gray-400 text-[11px] mt-1">Engaging Hooks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- --------------------------------------------------------- -->
+        <!-- SUB-VIEW 3: REAL ESTATE (Contains the 3 Real Estate Videos)-->
+        <!-- --------------------------------------------------------- -->
+        <div id="viewRealestate" class="hidden mt-12">
+            <div class="flex items-center justify-between mb-10 pb-4 border-b border-gray-800">
+                <div>
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">CATEGORY #3</span>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Real Estate Videos</h3>
+                </div>
+                <button onclick="backToCategories()" class="btn-hover-shine bg-gray-800 hover:bg-gray-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold border border-gray-700 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Categories
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Real Estate Video 1 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('oUDO9DAbtJ8', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/oUDO9DAbtJ8/hqdefault.jpg" alt="Real Estate 01" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-emerald-600/20 group-hover:bg-emerald-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Real Estate 01</span>
+                        <h3 class="font-bold text-lg mt-1">Luxury Villa Tour</h3>
+                        <p class="text-gray-400 text-xs mt-2">Cinematic stabilization, smooth speed ramping, and color grading.</p>
+                    </div>
+                </div>
+
+                <!-- Real Estate Video 2 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('kMVv-J6y19M', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/kMVv-J6y19M/hqdefault.jpg" alt="Real Estate 02" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-emerald-600/20 group-hover:bg-emerald-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Real Estate 02</span>
+                        <h3 class="font-bold text-lg mt-1">Modern Apartment Showcase</h3>
+                        <p class="text-gray-400 text-xs mt-2">Interior highlight edits with clean ambient music and property details.</p>
+                    </div>
+                </div>
+
+                <!-- Real Estate Video 3 -->
+                <div class="hover-glow-card bg-gray-900/90 rounded-2xl overflow-hidden border border-gray-800 group" onclick="openVideoModal('JvCOP0Wdhwg', false)">
+                    <div class="aspect-video-custom bg-gray-950 flex items-center justify-center relative overflow-hidden">
+                        <img src="https://img.youtube.com/vi/JvCOP0Wdhwg/hqdefault.jpg" alt="Real Estate 03" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-80">
+                        <div class="absolute inset-0 bg-emerald-600/20 group-hover:bg-emerald-600/35 transition flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-emerald-600 text-white flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Real Estate 03</span>
+                        <h3 class="font-bold text-lg mt-1">Commercial Property Promo</h3>
+                        <p class="text-gray-400 text-xs mt-2">High-end corporate building walkthrough with motion graphics text.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal / Lightbox -->
+    <div id="videoModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+        <div id="modalContainer" class="relative w-full max-w-4xl bg-gray-900 rounded-3xl overflow-hidden border border-gray-800 shadow-2xl transition-all">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-gray-800/80 hover:bg-red-600 text-white flex items-center justify-center text-lg transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalAspectBox" class="aspect-video w-full bg-black relative">
+                <iframe id="modalIframe" src="" title="YouTube video player" frameborder="0" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Reviews Section -->
+    <section id="reviews" class="py-24 px-6 bg-[#0d121f]/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h3 class="text-indigo-400 text-xs font-bold tracking-widest uppercase">TESTIMONIALS</h3>
+                <h2 class="text-3xl md:text-4xl font-extrabold mt-1">Client Reviews</h2>
+                <div class="w-14 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div data-aos="fade-right" class="hover-glow-card bg-gray-900/90 p-8 rounded-2xl border border-gray-800">
+                    <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+                    <p class="text-gray-300 italic text-sm leading-relaxed">
+                        "Humayun is an exceptional video editor! He transformed my raw footage into a super engaging YouTube video. His pacing and sound design skills are top-tier."
+                    </p>
+                    <div class="mt-6 flex items-center justify-between border-t border-gray-800 pt-4">
+                        <span class="font-bold text-sm">— Content Creator, USA</span>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full font-semibold">Fiverr 5.0 ★</span>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left" class="hover-glow-card bg-gray-900/90 p-8 rounded-2xl border border-gray-800">
+                    <div class="text-yellow-400 text-lg mb-3">★★★★★</div>
+                    <p class="text-gray-300 italic text-sm leading-relaxed">
+                        "Great communication and super fast turnaround. The Reels he edited for our agency got amazing engagement. Highly recommended!"
+                    </p>
+                    <div class="mt-6 flex items-center justify-between border-t border-gray-800 pt-4">
+                        <span class="font-bold text-sm">— Marketing Agency, UK</span>
+                        <span class="text-xs bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full font-semibold">Upwork 5.0 ★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h3 class="text-indigo-400 text-xs font-bold tracking-widest uppercase">GET IN TOUCH</h3>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-1">Contact Me</h2>
+            <div class="w-14 h-1 bg-indigo-500 mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div data-aos="fade-right" class="hover-glow-card bg-gray-900/90 p-8 rounded-3xl border border-gray-800">
+                <h3 class="text-2xl font-bold mb-2">Hire Me on Marketplaces</h3>
+                <p class="text-gray-400 text-sm mb-6">
+                    Click below to open my official Fiverr or Upwork profile in a new tab and place an order directly.
+                </p>
+                <div class="space-y-4">
+                    <a href="https://www.fiverr.com/editor_humayun" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine flex items-center justify-between bg-[#1dbf73] hover:bg-[#18a663] text-white p-4 rounded-2xl font-bold shadow-lg shadow-[#1dbf73]/25">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-star"></i> Order on Fiverr</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a href="https://www.upwork.com/freelancers/~014dcf588d445901cd?mp_source=share" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-hover-shine flex items-center justify-between bg-[#14a800] hover:bg-[#118c00] text-white p-4 rounded-2xl font-bold shadow-lg shadow-[#14a800]/25">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-briefcase"></i> Hire on Upwork</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div data-aos="fade-left" class="hover-glow-card bg-gray-900/90 p-8 rounded-3xl border border-gray-800">
+                <h3 class="text-2xl font-bold mb-2">Direct Connect</h3>
+                <p class="text-gray-400 text-sm mb-6">
+                    Feel free to reach out directly via Telegram, WhatsApp, Email, or LinkedIn for fast project discussions.
+                </p>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://t.me/humayun_kabir" target="_blank" rel="noopener noreferrer" class="hover-glow-card flex items-center gap-3 bg-gray-800/70 hover:bg-gray-800 p-3.5 rounded-2xl border border-gray-700">
+                        <div class="w-10 h-10 bg-sky-500/10 text-sky-400 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-telegram"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs">Telegram</h4>
+                            <p class="text-[10px] text-gray-400">@humayun_kabir</p>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/8801634912045" target="_blank" rel="noopener noreferrer" class="hover-glow-card flex items-center gap-3 bg-gray-800/70 hover:bg-gray-800 p-3.5 rounded-2xl border border-gray-700">
+                        <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs">WhatsApp</h4>
+                            <p class="text-[10px] text-gray-400">Direct Chat</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/editor-humayunkobir" target="_blank" rel="noopener noreferrer" class="hover-glow-card flex items-center gap-3 bg-gray-800/70 hover:bg-gray-800 p-3.5 rounded-2xl border border-gray-700">
+                        <div class="w-10 h-10 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs">LinkedIn</h4>
+                            <p class="text-[10px] text-gray-400">Professional</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:editor.humayunkobir@gmail.com" class="hover-glow-card flex items-center gap-3 bg-gray-800/70 hover:bg-gray-800 p-3.5 rounded-2xl border border-gray-700">
+                        <div class="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-xs">Email Me</h4>
+                            <p class="text-[10px] text-gray-400">editor.humayunkobir@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#05070c] border-t border-gray-800/80 text-center text-gray-500 text-sm">
+        <p>© 2026 Humayun Kabir. All rights reserved.</p>
+    </footer>
+
+    <!-- AOS & Category/Modal Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 900,
+            easing: 'ease-out-cubic',
+            once: false,
+            mirror: true
+        });
+
+        // Category Switcher Functions
+        function showCategory(category) {
+            document.getElementById('portfolioCategories').classList.add('hidden');
+            document.getElementById('viewYoutube').classList.add('hidden');
+            document.getElementById('viewShorts').classList.add('hidden');
+            document.getElementById('viewRealestate').classList.add('hidden');
+
+            if (category === 'youtube') {
+                document.getElementById('viewYoutube').classList.remove('hidden');
+            } else if (category === 'shorts') {
+                document.getElementById('viewShorts').classList.remove('hidden');
+            } else if (category === 'realestate') {
+                document.getElementById('viewRealestate').classList.remove('hidden');
+            }
+            window.scrollTo({ top: document.getElementById('portfolio').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function backToCategories() {
+            document.getElementById('viewYoutube').classList.add('hidden');
+            document.getElementById('viewShorts').classList.add('hidden');
+            document.getElementById('viewRealestate').classList.add('hidden');
+            document.getElementById('portfolioCategories').classList.remove('hidden');
+            window.scrollTo({ top: document.getElementById('portfolio').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // Modal Video Player Functions (Bypasses Error 153 on local file:// protocol)
+        function openVideoModal(videoId, isShort) {
+            const modal = document.getElementById('videoModal');
+            const modalContainer = document.getElementById('modalContainer');
+            const modalAspectBox = document.getElementById('modalAspectBox');
+            const iframe = document.getElementById('modalIframe');
+
+            if (isShort) {
+                modalContainer.className = 'relative w-full max-w-sm bg-gray-900 rounded-3xl overflow-hidden border border-gray-800 shadow-2xl transition-all';
+                modalAspectBox.className = 'aspect-reel-custom w-full bg-black relative';
+            } else {
+                modalContainer.className = 'relative w-full max-w-4xl bg-gray-900 rounded-3xl overflow-hidden border border-gray-800 shadow-2xl transition-all';
+                modalAspectBox.className = 'aspect-video w-full bg-black relative';
+            }
+
+            const ytEmbedUrl = 'https://www.youtube.com/embed/' + videoId + '?feature=oembed&autoplay=1&rel=0';
+            const ytWatchUrl = 'https://www.youtube.com/watch?v=' + videoId;
+            const ytThumbUrl = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
+
+            // Use HTTPS Embedly relay when opened locally via file:// so YouTube receives a valid HTTPS Referer
+            if (window.location.protocol === 'file:') {
+                iframe.src = 'https://cdn.embedly.com/widgets/media.html?src=' + encodeURIComponent(ytEmbedUrl) + '&url=' + encodeURIComponent(ytWatchUrl) + '&image=' + encodeURIComponent(ytThumbUrl) + '&type=text%2Fhtml&schema=youtube';
+            } else {
+                iframe.src = ytEmbedUrl;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const iframe = document.getElementById('modalIframe');
+            iframe.src = '';
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('videoModal');
+            if (event.target === modal) {
+                closeVideoModal();
+            }
+        }
+
+        const roles = [
+            "Professional Video Editor",
+            "Motion Graphics Designer",
+            "YouTube Retention Specialist",
+            "Reels & Shorts Expert"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typeElement = document.getElementById("typewriter");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typeElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typeElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+
+        document.addEventListener("DOMContentLoaded", typeEffect);
+    </script>
+</body>
+</html>
